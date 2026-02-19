@@ -416,6 +416,30 @@ Shows the current server configuration and status.
 get-config()
 ```
 
+### Browser Tools
+
+A suite of tools for interacting with websites using a headless browser. This allows the agent to browse the web, extract data, and interact with pages that don't have an API.
+
+**Tools:**
+- `browser_navigate`: Navigate to a URL and return title/content.
+- `browser_click`: Click an element using a CSS selector.
+- `browser_type`: Type text into an input element.
+- `browser_extract`: Extract text content from an element.
+- `browser_screenshot`: Take a screenshot (returns base64 image).
+- `browser_evaluate`: Execute JavaScript code on the page.
+
+**Example:**
+```typescript
+// Navigate to a site
+browser_navigate({ url: "https://example.com" })
+
+// Click a button
+browser_click({ selector: "#submit-button" })
+
+// Extract data
+browser_extract({ selector: ".content" })
+```
+
 ## API Integration
 
 This server interfaces with the Airweave Collections API:

@@ -5,6 +5,7 @@ import { AirweaveClient } from "./api/airweave-client.js";
 import { AirweaveConfig } from "./api/types.js";
 import { createSearchTool } from "./tools/search-tool.js";
 import { createConfigTool } from "./tools/config-tool.js";
+import { createBrowserTools } from "./tools/browser-tool.js";
 import { DEFAULT_BASE_URL, ERROR_MESSAGES, VERSION } from "./config/constants.js";
 
 export { VERSION };
@@ -38,6 +39,16 @@ export function createMcpServer(config: AirweaveConfig) {
         configTool.schema,
         configTool.handler
     );
+
+    const browserTools = createBrowserTools();
+    for (const tool of browserTools) {
+        server.tool(
+            tool.name,
+            tool.description,
+            tool.schema,
+            tool.handler
+        );
+    }
 
     return server;
 }
